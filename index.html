@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第17回 えべつ脱原発芸術祭</title>
-<meta name="description" content="第17回 えべつ脱原発芸術祭　2027年3月7日（日）〜3月31日（水）ドラマシアターどもⅣ（北海道江別市）入場無料。観る！つくる！かかわる！参加型の芸術祭。">
+<meta name="description" content="第17回 えべつ脱原発芸術祭　2027年3月7日（日）〜3月28日（日）ドラマシアターどもⅣ（北海道江別市）入場無料。観る！つくる！かかわる！参加型の芸術祭。">
 <style>
   :root {
     --ink: #1a1a1a;
@@ -186,6 +186,19 @@
   }
   .button:hover { background: var(--ink); color: #fff; }
 
+  .downloads { list-style: none; padding: 0; }
+  .downloads li + li { margin-top: 20px; }
+  .downloads a {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    border: 1px solid var(--ink); padding: 16px 20px;
+    text-decoration: none; font-weight: 600;
+  }
+  .downloads a::after { content: "↓"; font-weight: normal; }
+  .downloads a span { margin-left: auto; font-size: 12px; font-weight: normal; color: var(--sub); }
+  .downloads a:hover { background: var(--ink); color: #fff; }
+  .downloads a:hover span { color: #ccc; }
+  .downloads .note { margin: 8px 0 0; }
+
   footer { border-top: 1px solid var(--line); padding: 32px 24px; text-align: center; font-size: 12px; color: var(--sub); }
 </style>
 </head>
@@ -215,7 +228,7 @@
       <h1>脱原発芸術祭</h1>
       <p class="hero-date">
         <span class="year">2027</span>
-        <span class="days">3.7<small>SUN</small> — 3.31<small>WED</small></span>
+        <span class="days">3.7<small>SUN</small> — 3.28<small>SUN</small></span>
       </p>
       <p class="hero-meta">ドラマシアターどもⅣ（北海道江別市）</p>
       <span class="badge">入場無料</span>
@@ -228,7 +241,7 @@
       <span class="caption">ABOUT</span>
       <h2>開催概要</h2>
       <dl class="info">
-        <dt>会期</dt><dd>2027年3月7日（日）〜 3月31日（水）</dd>
+        <dt>会期</dt><dd>2027年3月7日（日）〜 3月28日（日）</dd>
         <dt>時間</dt><dd>10:00〜19:00（最終日は17:00まで）</dd>
         <dt>休館日</dt><dd>月曜日</dd>
         <dt>入場料</dt><dd>無料</dd>
@@ -287,11 +300,26 @@
       <p class="lead">絵画、立体、手芸、パフォーマンス、なんでもオッケー！<br>会期中も受けつけています。どなたでもどうぞ。</p>
 
       <div class="block">
-        <h3>申し込みについて</h3>
+        <h3>書類のダウンロード</h3>
+        <ul class="downloads">
+          <li>
+            <a href="files/2027_moushikomisho.pdf" download>参加申込書<span>PDF・A4縦</span></a>
+            <p class="note">記入して、会場へ持参・郵送・FAX・メール添付のいずれかで提出してください。</p>
+          </li>
+          <li>
+            <a href="files/2027_caption.pdf" download>募集要項／作品タイトル＆メッセージカード<span>PDF・A4横</span></a>
+            <p class="note">右側のカードに記入して、作品と一緒に搬入してください。</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>申し込み</h3>
         <ul>
-          <li>3月7日（日）までに参加申し込み書に記入し、ドラマシアターどもへ持参・郵送・FAX・メールでお申し込みください。</li>
-          <li>申し込み書は会場で配布中です。郵送を希望の方はご連絡ください。</li>
-          <li>搬入時に提出されてもOKです。</li>
+          <li>締め切りは3月7日（日）です。</li>
+          <li>参加申込書に記入のうえ、会場の「ドラマシアターどもⅣ」へ持参・郵送・FAX・メール添付のいずれかでお申し込みください。<br>
+            FAX 011-384-4011／メール <a href="mailto:domo@aioros.ocn.ne.jp">domo@aioros.ocn.ne.jp</a></li>
+          <li>参加申込書は会場でも配布中です。搬入時に提出されてもOKです。</li>
         </ul>
       </div>
 
@@ -302,6 +330,7 @@
           <tr><th>学生</th><td>500円</td></tr>
           <tr><th>高校生以下・3.11被災者</th><td>無料</td></tr>
         </table>
+        <p class="note">出品料は会場使用料・運営費などにあてます。</p>
       </div>
 
       <div class="block">
@@ -309,19 +338,35 @@
         <ul>
           <li>作品は2点まで。平面、立体、手工芸などジャンル不問です（手工芸の出品数は応相談）。</li>
           <li>原発関連作品でなくてもOKです。</li>
-          <li>販売される方は、売り上げの2割をギャラリーにおさめていただきます。</li>
+          <li>作品を販売される場合は、売り上げの2割をギャラリーにおさめていただきます。</li>
         </ul>
       </div>
 
       <div class="block">
-        <h3>搬入について</h3>
+        <h3>搬入</h3>
+        <table class="fees">
+          <tr><th>持参</th><td>3月7日（日）11:00〜16:00</td></tr>
+          <tr><th>郵送</th><td>3月6日（土）必着（送料は作家負担）</td></tr>
+        </table>
         <ul>
-          <li>搬入日は3月7日（日）です。</li>
-          <li>郵送の方は3月6日（土）必着。送料は作家負担です。</li>
-          <li>作品に「作家名・タイトル」を貼付してください。</li>
+          <li>作品には「作家名・タイトル」を付箋などに記入して貼付してください。</li>
           <li>平面作品は額装し、裏に紐をつけてください。</li>
           <li>郵送の場合は、返送先を記入した着払い伝票（ゆうパック または クロネコヤマト）を同梱してください。</li>
-          <li>ご自身で展示できない場合は、展示方法・注意事項をお書き添えください。</li>
+          <li>ご自身で展示できない場合は、展示方法・注意事項などをお書き添えください。</li>
+          <li>作品タイトル＆メッセージカードに記入のうえ、作品と一緒に搬入してください。</li>
+        </ul>
+        <p class="note" style="margin-top:16px">搬入（展示設営）のお手伝いも大募集しています！</p>
+      </div>
+
+      <div class="block">
+        <h3>搬出</h3>
+        <table class="fees">
+          <tr><th>来場搬出日</th><td>3月28日（日）10:00〜</td></tr>
+        </table>
+        <ul>
+          <li>搬出日にお越しいただけない場合は、申し込み時にお知らせください。</li>
+          <li>郵送での搬出は、搬出日以降の発送となります。ご了承ください。</li>
+          <li>作品を販売された方は、搬出時に精算いたします。売上金を自己管理されていた方は、売り上げの申告をお願いいたします。</li>
         </ul>
       </div>
     </div>
@@ -333,12 +378,12 @@
       <h2>応援する</h2>
       <div class="cards">
         <div class="card">
-          <h3>運営メンバー募集</h3>
-          <p>ゆるやかに、無理なく、それぞれができることをしています。参加を希望の方はどもへご連絡ください。</p>
+          <h3>応援カンパ大募集！</h3>
+          <p>芸術祭を手弁当でやっていますが、運営資金が逼迫しています。出品される方もされない方も、ぜひカンパで応援をお願いします！会場の「ども」で受け付けています。</p>
         </div>
         <div class="card">
-          <h3>カンパうけつけ中</h3>
-          <p>芸術祭の開催・運営を応援していただけると助かります。会場のどもで随時受けつけています。</p>
+          <h3>メンバー大募集！</h3>
+          <p>脱原発芸術祭の運営に参加しませんか？わいわいとおいしいものを食べてばかりの会議、ゆるっとそれぞれが出来ることをしています。参加ご希望の方は「ども」へ！</p>
         </div>
       </div>
     </div>
@@ -360,7 +405,7 @@
 
 </main>
 
-<footer>© 2027 えべつ脱原発芸術祭</footer>
+<footer>主催 えべつ脱原発芸術祭実行委員会</footer>
 
 <script>
   // ハンバーガーメニュー
