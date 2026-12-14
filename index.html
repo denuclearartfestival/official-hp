@@ -210,13 +210,17 @@
   .downloads a:hover span { color: #ccc; }
   .downloads .note { margin: 8px 0 0; }
 
-  .pending-banner {
+  .detail-banner { margin-top: 16px; border: 1px solid var(--ink); background: var(--bg); }
+  .detail-banner summary {
+    list-style: none; cursor: pointer;
     display: flex; justify-content: space-between; align-items: center;
-    margin-top: 16px; padding: 16px 20px;
-    border: 1px dashed #b5b5b5; color: var(--sub);
-    font-weight: 600; font-size: 15px;
+    padding: 14px 20px; font-weight: 600; font-size: 15px;
   }
-  .pending-banner span { font-size: 12px; font-weight: normal; letter-spacing: .1em; }
+  .detail-banner summary::-webkit-details-marker { display: none; }
+  .detail-banner summary::after { content: "＋"; font-weight: normal; }
+  .detail-banner[open] summary::after { content: "－"; }
+  .detail-banner summary:hover { background: var(--soft); }
+  .detail-banner ul { padding: 4px 20px 18px 2.4em; margin: 0; }
 
   footer { border-top: 1px solid var(--line); padding: 32px 24px; text-align: center; font-size: 12px; color: var(--sub); }
 </style>
@@ -299,7 +303,15 @@
             <h3>老若男女5分間自由空間</h3>
             <p>唄うもよし、朗読もよし、語るもよし、心の叫びを表現するもよし。<br>劇場で一人5分間の自由空間パフォーマンス！2周目もあるかも！？</p>
             <p>大人 1,000円／小中高生 無料</p>
-            <div class="pending-banner" aria-disabled="true">詳細<span>準備中</span></div>
+            <details class="detail-banner">
+              <summary>詳細</summary>
+              <ul>
+                <li>事前エントリーはありません。当日来られた順に出演順を決めていきます。</li>
+                <li>音響：ボーカルマイク最大2本、楽器用マイク1本</li>
+                <li>椅子・譜面台あり</li>
+                <li>歌・演奏・朗読・語り・表明・踊りなど、なんでもありです。</li>
+              </ul>
+            </details>
           </div>
         </li>
         <li class="event" id="shugeibu">
