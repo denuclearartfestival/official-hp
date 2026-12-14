@@ -157,13 +157,6 @@
   .info dt:first-of-type, .info dd:first-of-type { border-top: 1px solid var(--line); }
 
   /* イベント */
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
-  .filters button {
-    font: inherit; font-size: 14px; cursor: pointer;
-    background: none; color: var(--ink);
-    border: 1px solid var(--line); padding: 6px 16px; border-radius: 999px;
-  }
-  .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
   .events { list-style: none; padding: 0; }
   .event {
     display: grid; grid-template-columns: 7em 1fr; gap: 24px;
@@ -176,7 +169,6 @@
   .event .tag { font-size: 12px; color: var(--accent); letter-spacing: .1em; }
   .event h3 { margin: 2px 0 8px; }
   .event p { margin: 0 0 .4em; }
-  .event[hidden] { display: none; }
   @media (max-width: 560px) {
     .event { grid-template-columns: 1fr; gap: 8px; }
     .info { grid-template-columns: 5.5em 1fr; }
@@ -275,15 +267,9 @@
       <span class="caption">EVENTS</span>
       <h2>イベント</h2>
 
-      <div class="filters" role="group" aria-label="イベントの絞り込み">
-        <button type="button" data-filter="all" aria-pressed="true">すべて</button>
-        <button type="button" data-filter="party" aria-pressed="false">パーティ</button>
-        <button type="button" data-filter="stage" aria-pressed="false">舞台</button>
-        <button type="button" data-filter="project" aria-pressed="false">プロジェクト</button>
-      </div>
 
       <ul class="events">
-        <li class="event" data-cat="party">
+        <li class="event">
           <div class="event-date">3.9<small>火曜日</small></div>
           <div>
             <span class="tag">パーティ</span>
@@ -291,7 +277,7 @@
             <p>参加費 1,000円</p>
           </div>
         </li>
-        <li class="event" data-cat="stage">
+        <li class="event">
           <div class="event-date">3.21<small>日曜日</small></div>
           <div>
             <span class="tag">舞台</span>
@@ -300,7 +286,7 @@
             <p>大人 1,000円／小中高生 無料</p>
           </div>
         </li>
-        <li class="event" data-cat="project">
+        <li class="event">
           <div class="event-date">会期中<small>随時</small></div>
           <div>
             <span class="tag">プロジェクト</span>
@@ -440,15 +426,6 @@
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  // イベントの絞り込み
-  const filterBtns = document.querySelectorAll('.filters button');
-  filterBtns.forEach(b => b.addEventListener('click', () => {
-    const f = b.dataset.filter;
-    filterBtns.forEach(x => x.setAttribute('aria-pressed', x === b));
-    document.querySelectorAll('.event').forEach(ev => {
-      ev.hidden = !(f === 'all' || ev.dataset.cat === f);
-    });
-  }));
 </script>
 
 </body>
