@@ -199,15 +199,21 @@
 
   .downloads { list-style: none; padding: 0; }
   .downloads li + li { margin-top: 20px; }
-  .downloads a {
-    display: flex; justify-content: space-between; align-items: center; gap: 16px;
-    border: 1px solid var(--ink); padding: 16px 20px;
-    text-decoration: none; font-weight: 600;
+  .dl-row {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    border: 1px solid var(--ink); padding: 14px 16px 14px 20px; background: var(--bg);
   }
-  .downloads a::after { content: "↓"; font-weight: normal; }
-  .downloads a span { margin-left: auto; font-size: 12px; font-weight: normal; color: var(--sub); }
-  .downloads a:hover { background: var(--ink); color: #fff; }
-  .downloads a:hover span { color: #ccc; }
+  .dl-title { font-weight: 600; flex: 1 1 16em; }
+  .dl-title span { display: block; font-size: 12px; font-weight: normal; color: var(--sub); }
+  .dl-actions { display: flex; gap: 8px; }
+  .dl-actions a {
+    font-size: 13px; text-decoration: none; padding: 8px 16px;
+    border: 1px solid var(--ink); white-space: nowrap;
+  }
+  .dl-preview:hover { background: var(--soft); }
+  .dl-download { background: var(--ink); color: #fff; }
+  .dl-download::after { content: " ↓"; }
+  .dl-download:hover { opacity: .8; }
   .downloads .note { margin: 8px 0 0; }
 
   .detail-banner { margin-top: 16px; border: 1px solid var(--ink); background: var(--bg); }
@@ -351,11 +357,23 @@
         <h3>書類のダウンロード</h3>
         <ul class="downloads">
           <li>
-            <a href="files/2027_moushikomisho.pdf" download>参加申込書<span>PDF・A4縦</span></a>
+            <div class="dl-row">
+              <div class="dl-title">参加申込書<span>PDF・A4縦</span></div>
+              <div class="dl-actions">
+                <a class="dl-preview" href="files/2027_moushikomisho.pdf" target="_blank" rel="noopener">プレビュー</a>
+                <a class="dl-download" href="files/2027_moushikomisho.pdf" download>ダウンロード</a>
+              </div>
+            </div>
             <p class="note">記入して、会場へ持参・郵送・FAX・メール添付のいずれかで提出してください。</p>
           </li>
           <li>
-            <a href="files/2027_caption.pdf" download>募集要項／作品タイトル＆メッセージカード<span>PDF・A4横</span></a>
+            <div class="dl-row">
+              <div class="dl-title">募集要項／作品タイトル＆メッセージカード<span>PDF・A4横</span></div>
+              <div class="dl-actions">
+                <a class="dl-preview" href="files/2027_caption.pdf" target="_blank" rel="noopener">プレビュー</a>
+                <a class="dl-download" href="files/2027_caption.pdf" download>ダウンロード</a>
+              </div>
+            </div>
             <p class="note">右側のカードに記入して、作品と一緒に搬入してください。</p>
           </li>
         </ul>
