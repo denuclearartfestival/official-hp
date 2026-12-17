@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>これまでの芸術祭（アーカイブ） | えべつ脱原発芸術祭</title>
+<meta name="description" content="えべつ脱原発芸術祭のアーカイブ。2011年の第1回から第16回までのチラシと開催記録。">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --sub: #6b6b6b;
+    --line: #e4e4e4;
+    --bg: #ffffff;
+    --soft: #f6f5f2;
+    --accent: #c2185b;
+    --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+    --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    --header-h: 60px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg);
+    line-height: 1.9; font-size: 16px; -webkit-text-size-adjust: 100%;
+  }
+  a { color: inherit; }
+  p { margin: 0 0 1em; }
+
+  /* ヘッダー（トップページと同じ見た目） */
+  .header {
+    position: sticky; top: 0; z-index: 10; height: var(--header-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--line);
+  }
+  .header-title { font-family: var(--serif); font-size: 15px; text-decoration: none; letter-spacing: .05em; }
+  .header-back { font-size: 14px; text-decoration: none; letter-spacing: .05em; }
+  .header-back:hover { color: var(--accent); }
+
+  .inner { max-width: 960px; margin: 0 auto; padding: 72px 24px; }
+  .caption { display: block; font-size: 12px; letter-spacing: .3em; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-family: var(--serif); font-weight: 600; font-size: 32px; margin: 0 0 32px; letter-spacing: .05em; }
+  .lead { font-size: 17px; }
+  .note { color: var(--sub); font-size: 14px; }
+
+  /* 年の目次 */
+  .years { list-style: none; padding: 0; margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .years a {
+    display: block; min-width: 4.6em; text-align: center; text-decoration: none;
+    border: 1px solid var(--line); padding: 4px 10px; font-family: var(--serif); font-size: 15px; line-height: 1.5;
+  }
+  .years a small { display: block; font-family: var(--sans); font-size: 11px; color: var(--sub); }
+  .years a:hover { border-color: var(--ink); }
+
+  /* 各回 */
+  .editions { border-top: 1px solid var(--line); }
+  .edition {
+    scroll-margin-top: var(--header-h);
+    border-bottom: 1px solid var(--line);
+  }
+  .edition:nth-child(odd) { background: var(--soft); }
+  .edition .inner {
+    padding-top: 56px; padding-bottom: 56px;
+    display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 48px; align-items: start;
+  }
+  .flyers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+  .flyer { margin: 0; }
+  .flyer button {
+    display: block; width: 100%; padding: 0; border: 1px solid var(--line); background: #fff; cursor: zoom-in;
+  }
+  .flyer img { display: block; width: 100%; height: auto; aspect-ratio: 210 / 297; object-fit: cover; }
+  .flyer button:hover { border-color: var(--ink); }
+  .flyer figcaption { font-size: 12px; color: var(--sub); text-align: center; margin-top: 4px; }
+  .flyer .empty {
+    aspect-ratio: 210 / 297; border: 1px dashed #c8c6c0; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--sub); text-align: center; line-height: 1.6; padding: 8px;
+  }
+  .flyer .empty b { font-weight: normal; color: var(--accent); letter-spacing: .1em; }
+
+  .edition-head { font-family: var(--serif); margin: 0 0 24px; line-height: 1.3; font-weight: 600; }
+  .edition-head .no { display: block; font-size: 30px; letter-spacing: .05em; }
+  .edition-head .yr { display: block; font-size: 15px; color: var(--sub); letter-spacing: .2em; font-weight: normal; }
+  .facts { margin: 0; display: grid; grid-template-columns: 6.5em 1fr; }
+  .facts dt, .facts dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { color: var(--sub); font-size: 13px; padding-top: 12px; letter-spacing: .1em; }
+  .facts dt:first-of-type, .facts dd:first-of-type { border-top: 1px solid var(--line); }
+  .facts ul { margin: 0; padding-left: 1.2em; }
+  .facts li + li { margin-top: .2em; }
+  .unknown { color: #a9a6a0; font-size: 14px; }
+  .comment { margin: 20px 0 0; font-size: 15px; }
+
+  @media (max-width: 720px) {
+    .edition .inner { grid-template-columns: 1fr; gap: 28px; }
+    .flyers { max-width: 420px; }
+    .facts { grid-template-columns: 5.5em 1fr; }
+  }
+
+  /* 資料募集 */
+  .call { border: 1px solid var(--ink); padding: 32px; background: var(--bg); }
+  .call h2 { font-family: var(--serif); font-size: 22px; margin: 0 0 16px; font-weight: 600; }
+  .call ul { margin: 0 0 1em; padding-left: 1.2em; }
+
+  /* 拡大表示 */
+  dialog.viewer {
+    border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh;
+    width: 100vw; height: 100vh; margin: 0;
+  }
+  dialog.viewer::backdrop { background: rgba(20,20,20,.88); }
+  .viewer-body { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 56px 16px 40px; }
+  .viewer img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; }
+  .viewer-cap { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; color: #eee; font-size: 13px; }
+  .viewer-close {
+    position: absolute; top: 10px; right: 12px; width: 44px; height: 44px;
+    border: 0; background: none; color: #fff; font-size: 30px; line-height: 1; cursor: pointer;
+  }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 24px; text-align: center; font-size: 12px; color: var(--sub); }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="header-title" href="./">えべつ脱原発芸術祭</a>
+  <a class="header-back" href="./">← 2027年の芸術祭へ</a>
+</header>
+
+<main>
+  <div class="inner">
+    <span class="caption">ARCHIVE</span>
+    <h1>これまでの芸術祭</h1>
+    <p class="lead">えべつ脱原発芸術祭は、2011年の東日本大震災での福島第一原発事故をきっかけに始まり、毎年開催してきました。第1回から第16回までの記録をまとめています。</p>
+    <p class="note">記録は集めている途中です。チラシや写真をお持ちの方は、<a href="#call">ページ下の「資料をお寄せください」</a>をご覧ください。</p>
+    <ul class="years" id="years"></ul>
+  </div>
+
+  <div class="editions" id="editions"></div>
+
+  <div class="inner" id="call">
+    <div class="call">
+      <h2>資料をお寄せください</h2>
+      <p>過去の芸術祭のチラシ・写真・記録を探しています。次のようなものがお手元にあれば、ご連絡ください。</p>
+      <ul>
+        <li>チラシ・ポスター・はがき（表・裏）</li>
+        <li>会場や作品、イベントの写真</li>
+        <li>参加作家数・来場者数などの記録、新聞記事など</li>
+      </ul>
+      <p style="margin:0">ドラマシアターどもⅣ　<a href="tel:0113844011">011-384-4011</a>　<a href="mailto:domo@aioros.ocn.ne.jp">domo@aioros.ocn.ne.jp</a></p>
+    </div>
+  </div>
+</main>
+
+<footer>主催 えべつ脱原発芸術祭実行委員会</footer>
+
+<dialog class="viewer" id="viewer" aria-label="チラシの拡大表示">
+  <div class="viewer-body">
+    <img alt="">
+    <p class="viewer-cap"></p>
+    <button class="viewer-close" aria-label="閉じる">×</button>
+  </div>
+</dialog>
+
+<script>
+  /*
+    各回の記録。わかったことから書き足してください。
+    空欄（"" や []）は「未確認」と表示されます。
+    チラシ画像は img/archive/ に「年-front.jpg」「年-back.jpg」の名前で置き、
+    front / back に true を入れると表示されます。
+  */
+  const editions = [
+    { no: 16, year: 2026,
+      period: "2026年4月7日（火）〜 4月26日（日）",
+      venue: "ドラマシアターどもⅣ",
+      events: [
+        "4月12日（日）一緒にみて、話せる鑑賞会／吐き出し喫茶",
+        "4月19日（日）「どうするこれから脱原発」〜女川の活動・芸術家つっちーと原発にアートで向き合う〜",
+        "4月26日（日）つくるみ劇場「老若男女５分間自由空間」"
+      ],
+      art: "水谷妃菜（表裏絵）",
+      artists: "", visitors: "", comment: "",
+      front: true, back: true },
+    { no: 15, year: 2025,
+      period: "2025年3月8日（土）〜 3月30日（日）",
+      venue: "ドラマシアターどもⅣ",
+      events: [
+        "3月8日（土）オープニング交流会",
+        "3月16日（日）お話会〜聞こう・話そう「核ごみのいま」と「私たちにできること」",
+        "3月23日（日）つくるみ劇場"
+      ],
+      art: "",
+      artists: "", visitors: "", comment: "",
+      front: true, back: true },
+  ];
+  // 第14回（2024年）〜 第1回（2011年）は、まだ記録がない状態で並べる
+  for (let no = 14; no >= 1; no--) {
+    editions.push({ no, year: 2010 + no, period: "", venue: "", events: [], art: "", artists: "", visitors: "", comment: "", front: false, back: false });
+  }
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const val = v => (Array.isArray(v) ? v.length : v) ? null : '<span class="unknown">未確認</span>';
+  const row = (label, v) => `<dt>${label}</dt><dd>${val(v) ?? esc(v)}</dd>`;
+  const list = (label, arr) => `<dt>${label}</dt><dd>${val(arr) ?? `<ul>${arr.map(e => `<li>${esc(e)}</li>`).join("")}</ul>`}</dd>`;
+  const flyer = (e, side, label) => {
+    const src = `img/archive/${e.year}-${side}.jpg`;
+    const alt = `第${e.no}回（${e.year}年）チラシ ${label}`;
+    return `<figure class="flyer">${e[side]
+      ? `<button type="button" data-src="${src}" data-cap="${alt}"><img src="${src}" alt="${alt}" loading="lazy" width="848" height="1200"></button>`
+      : `<div class="empty"><span>チラシ${label}</span><b>募集中</b></div>`}<figcaption>${label}</figcaption></figure>`;
+  };
+
+  document.getElementById("years").innerHTML = editions.map(e =>
+    `<li><a href="#y${e.year}">${e.year}<small>第${e.no}回</small></a></li>`).join("");
+
+  document.getElementById("editions").innerHTML = editions.map(e => `
+    <article class="edition" id="y${e.year}">
+      <div class="inner">
+        <div class="flyers">${flyer(e, "front", "表")}${flyer(e, "back", "裏")}</div>
+        <div>
+          <h2 class="edition-head"><span class="no">第${e.no}回</span><span class="yr">${e.year}</span></h2>
+          <dl class="facts">
+            ${row("会期", e.period)}
+            ${row("会場", e.venue)}
+            ${list("主な催し", e.events)}
+            ${row("絵・デザイン", e.art)}
+            ${row("参加作家", e.artists)}
+            ${row("来場者", e.visitors)}
+          </dl>
+          ${e.comment ? `<p class="comment">${esc(e.comment)}</p>` : ""}
+        </div>
+      </div>
+    </article>`).join("");
+
+  // チラシの拡大表示
+  const viewer = document.getElementById("viewer");
+  const vImg = viewer.querySelector("img");
+  const vCap = viewer.querySelector(".viewer-cap");
+  document.getElementById("editions").addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-src]");
+    if (!b) return;
+    vImg.src = b.dataset.src; vImg.alt = b.dataset.cap; vCap.textContent = b.dataset.cap;
+    viewer.showModal();
+  });
+  viewer.addEventListener("click", ev => { if (ev.target !== vImg) viewer.close(); });
+</script>
+
+</body>
+</html>
