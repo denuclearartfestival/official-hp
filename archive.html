@@ -88,6 +88,10 @@
   .facts li + li { margin-top: .2em; }
   .unknown { color: #a9a6a0; font-size: 14px; }
   .comment { margin: 20px 0 0; font-size: 15px; }
+  .message { margin: 28px 0 0; padding: 20px 24px; background: #fff; border-left: 3px solid var(--accent); }
+  .message h3 { margin: 0 0 12px; font-size: 13px; font-weight: normal; color: var(--sub); letter-spacing: .1em; }
+  .message p { margin: 0; font-size: 15px; line-height: 2; white-space: pre-line; }
+  .message .by { margin-top: 10px; text-align: right; color: var(--sub); font-size: 14px; }
   .event-link { color: #1a5fb4; text-underline-offset: 3px; }
   .event-link:hover { color: var(--accent); }
 
@@ -182,6 +186,21 @@
       ],
       art: "水谷妃菜（表裏絵）",
       artists: "41名", comment: "",
+      message: { by: "みやし", text: `12年前、福島から東京に避難した親子の体験を聞きました。
+自分や大切な人の身体が危機にさらされる体験。
+家族との思い出いっぱいの自宅、
+悩みながら通った学校・職場、
+友達と言い合ったご飯屋、
+誰かに会えたあの道、の一切から離れて、
+見知らぬ場所へ散り散りになる体験。
+そんな痛み、二度と繰り返してはいけない。
+心からそう思いました。
+つくって、見せて、見て、聞いて、語っている最中に
+わきあがる自分の思いに出会い直す、年に一度の芸術祭。
+今年は、何と出会うのだろうか？
+「もう、芸術祭、やらなくても安心だね」と言い合える未来を思いながら。
+一滴のしずくが大海をつくるんだって思いながら
+今年も参加します。` },
       front: true, back: true },
     { no: 15, year: 2025,
       period: "2025年3月8日（土）〜 3月30日（日）",
@@ -381,6 +400,7 @@
             ${row("出演", e.performers)}
           </dl>
           ${e.comment ? `<p class="comment">${esc(e.comment)}</p>` : ""}
+          ${e.message ? `<div class="message"><h3>チラシ裏のメッセージ</h3><p>${esc(e.message.text)}</p>${e.message.by ? `<p class="by">${esc(e.message.by)}</p>` : ""}</div>` : ""}
         </div>
       </div>
     </article>`).join("");
