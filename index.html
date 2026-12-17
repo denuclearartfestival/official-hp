@@ -173,6 +173,19 @@
   .past-list a:hover img { border-color: var(--ink); }
   .past-list span { display: block; text-align: center; font-family: var(--serif); font-size: 14px; line-height: 1.4; margin-top: 6px; }
   .past-list small { display: block; font-family: var(--sans); font-size: 11px; color: var(--sub); }
+  .past-scroller { position: relative; }
+  .past-nav {
+    position: absolute; top: 72px; z-index: 1;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: rgba(255,255,255,.95);
+    font-size: 26px; line-height: 1; color: var(--ink); cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,.12);
+  }
+  .past-nav.prev { left: -20px; }
+  .past-nav.next { right: -20px; }
+  .past-nav:hover { border-color: var(--ink); }
+  .past-nav[hidden] { display: none; }
+  @media (max-width: 680px) { .past-nav { display: none; } }
 
   /* イベント */
   .events { list-style: none; padding: 0; }
@@ -306,6 +319,8 @@
       <div class="past">
         <h3>これまでの芸術祭</h3>
         <p class="note">2011年の第1回から毎年開催してきました。過去のチラシと開催記録をアーカイブにまとめています。</p>
+        <div class="past-scroller">
+          <button type="button" class="past-nav prev" aria-label="前の年へ">‹</button>
         <ul class="past-list">
           <li><a href="archive.html#y2026"><img src="img/archive/2026-front.jpg" alt="第16回（2026年）のチラシ" loading="lazy"><span>2026<small>第16回</small></span></a></li>
           <li><a href="archive.html#y2025"><img src="img/archive/2025-front.jpg" alt="第15回（2025年）のチラシ" loading="lazy"><span>2025<small>第15回</small></span></a></li>
@@ -314,10 +329,18 @@
           <li><a href="archive.html#y2022"><img src="img/archive/2022-front.jpg" alt="第12回（2022年）のチラシ" loading="lazy"><span>2022<small>第12回</small></span></a></li>
           <li><a href="archive.html#y2021"><img src="img/archive/2021-front.jpg" alt="第11回（2021年）のチラシ" loading="lazy"><span>2021<small>第11回</small></span></a></li>
           <li><a href="archive.html#y2020"><img src="img/archive/2020-front.jpg" alt="第10回（2020年）のチラシ" loading="lazy"><span>2020<small>第10回</small></span></a></li>
+          <li><a href="archive.html#y2019"><img src="img/archive/2019-front.jpg" alt="第9回（2019年）のチラシ" loading="lazy"><span>2019<small>第9回</small></span></a></li>
           <li><a href="archive.html#y2018"><img src="img/archive/2018-front.jpg" alt="第8回（2018年）のチラシ" loading="lazy"><span>2018<small>第8回</small></span></a></li>
           <li><a href="archive.html#y2017"><img src="img/archive/2017-front.jpg" alt="第7回（2017年）のチラシ" loading="lazy"><span>2017<small>第7回</small></span></a></li>
           <li><a href="archive.html#y2016"><img src="img/archive/2016-front.jpg" alt="第6回（2016年）のチラシ" loading="lazy"><span>2016<small>第6回</small></span></a></li>
+          <li><a href="archive.html#y2015"><img src="img/archive/2015-front.jpg" alt="第5回（2015年）のチラシ" loading="lazy"><span>2015<small>第5回</small></span></a></li>
+          <li><a href="archive.html#y2014"><img src="img/archive/2014-front.jpg" alt="第4回（2014年）のチラシ" loading="lazy"><span>2014<small>第4回</small></span></a></li>
+          <li><a href="archive.html#y2013"><img src="img/archive/2013-front.jpg" alt="第3回（2013年）のチラシ" loading="lazy"><span>2013<small>第3回</small></span></a></li>
+          <li><a href="archive.html#y2012"><img src="img/archive/2012-front.jpg" alt="第2回（2012年）のチラシ" loading="lazy"><span>2012<small>第2回</small></span></a></li>
+          <li><a href="archive.html#y2011"><img src="img/archive/2011-front.jpg" alt="第1回（2011年）のチラシ" loading="lazy"><span>2011<small>第1回</small></span></a></li>
         </ul>
+          <button type="button" class="past-nav next" aria-label="次の年へ">›</button>
+        </div>
         <a class="button" href="archive.html">アーカイブを見る</a>
       </div>
     </div>
@@ -523,6 +546,24 @@
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
+
+  // これまでの芸術祭：左右ボタンで横に送る
+  (() => {
+    const list = document.querySelector('.past-list');
+    if (!list) return;
+    const prev = document.querySelector('.past-nav.prev');
+    const next = document.querySelector('.past-nav.next');
+    const step = () => list.clientWidth * 0.8;
+    prev.addEventListener('click', () => list.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => list.scrollBy({ left: step(), behavior: 'smooth' }));
+    const update = () => {
+      prev.hidden = list.scrollLeft <= 4;
+      next.hidden = list.scrollLeft + list.clientWidth >= list.scrollWidth - 4;
+    };
+    list.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
 </script>
 
 </body>
