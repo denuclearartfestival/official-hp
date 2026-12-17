@@ -189,11 +189,24 @@
       art: "",
       artists: "", visitors: "", comment: "",
       front: true, back: true },
+    { no: 12, year: 2022,
+      period: "2022年3月1日（火）〜 3月20日（日）",
+      venue: "ドラマシアターどもⅣ",
+      events: [
+        "3月6日（日）遊歩さんのお話（福島県出身。車イスで平和を希求する活動家）",
+        "3月20日（日）つくるみ劇場（音楽・芝居・万才あり、脱原発パフォーマンス）"
+      ],
+      art: "",
+      artists: "", visitors: "", comment: "",
+      front: true, back: true },
   ];
-  // 第14回（2024年）〜 第1回（2011年）は、まだ記録がない状態で並べる
-  for (let no = 14; no >= 1; no--) {
-    editions.push({ no, year: 2010 + no, period: "", venue: "", events: [], art: "", artists: "", visitors: "", comment: "", front: false, back: false });
+  // 記録のない回も、第16回（2026年）〜 第1回（2011年）まですべて並べる
+  for (let no = 16; no >= 1; no--) {
+    if (!editions.some(e => e.no === no)) {
+      editions.push({ no, year: 2010 + no, period: "", venue: "", events: [], art: "", artists: "", visitors: "", comment: "", front: false, back: false });
+    }
   }
+  editions.sort((a, b) => b.no - a.no);
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const val = v => (Array.isArray(v) ? v.length : v) ? null : '<span class="unknown">未確認</span>';
