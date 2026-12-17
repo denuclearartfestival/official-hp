@@ -144,7 +144,7 @@
       <ul>
         <li>チラシ・ポスター・はがき（表・裏）</li>
         <li>会場や作品、イベントの写真</li>
-        <li>参加作家数・来場者数などの記録、新聞記事など</li>
+        <li>参加作家数などの記録、新聞記事など</li>
       </ul>
       <p style="margin:0">ドラマシアターどもⅣ　<a href="tel:0113844011">011-384-4011</a>　<a href="mailto:domo@aioros.ocn.ne.jp">domo@aioros.ocn.ne.jp</a></p>
     </div>
@@ -181,7 +181,7 @@
         "4月26日（日）つくるみ劇場「老若男女５分間自由空間」"
       ],
       art: "水谷妃菜（表裏絵）",
-      artists: "", visitors: "", comment: "",
+      artists: "", comment: "",
       front: true, back: true },
     { no: 15, year: 2025,
       period: "2025年3月8日（土）〜 3月30日（日）",
@@ -192,7 +192,7 @@
         { date: "3月23日（日）", title: "つくるみ劇場", img: "2025-event-0323.jpg" }
       ],
       art: "",
-      artists: "54名", visitors: "", comment: "",
+      artists: "54名", comment: "",
       front: true, back: true },
     { no: 14, year: 2024,
       period: "2024年3月24日（日）〜 4月14日（日）",
@@ -202,14 +202,14 @@
         "4月14日（日）かわはら先生の原発出前授業「いま何故原発再稼働増設なのか？ -原子力帝国の逆襲-」"
       ],
       art: "",
-      artists: "61名", visitors: "", comment: "",
+      artists: "61名", comment: "",
       front: true, back: true },
     { no: 13, year: 2023,
       period: "2023年3月5日（日）〜 3月26日（日）",
       venue: "ドラマシアターどもⅣ",
       events: [],
       art: "",
-      artists: "", visitors: "", comment: "",
+      artists: "", comment: "",
       front: true, back: false },
     { no: 12, year: 2022,
       period: "2022年3月1日（火）〜 3月20日（日）",
@@ -219,14 +219,14 @@
         "3月20日（日）つくるみ劇場（音楽・芝居・万才あり、脱原発パフォーマンス）"
       ],
       art: "",
-      artists: "", visitors: "", comment: "",
+      artists: "", comment: "",
       front: true, back: true },
     { no: 11, year: 2021,
       period: "2021年3月2日（火）〜 3月21日（日）",
       venue: "ドラマシアターどもⅣ",
       events: [],
       art: "",
-      artists: "", visitors: "", comment: "",
+      artists: "", comment: "",
       front: true, back: true },
     { no: 10, year: 2020,
       period: "2020年3月1日（日）〜 3月22日（日）",
@@ -236,7 +236,7 @@
         "3月20日（金・祝）つくるみ劇場（アーティストたちによるステージパフォーマンス）"
       ],
       art: "",
-      artists: "", visitors: "", comment: "",
+      artists: "", comment: "",
       front: true, back: true },
     { no: 8, year: 2018,
       period: "2018年3月9日（金）〜 4月1日（日）",
@@ -246,7 +246,7 @@
         "4月1日（日）クロージングパーティ（人形と影絵のアートシアター上演と夕食交流会）"
       ],
       art: "KANAME（「海をのぼるリュウ」）",
-      artists: "", visitors: "", comment: "",
+      artists: "", comment: "",
       front: true, back: false },
     { no: 7, year: 2017,
       period: "2017年3月5日（日）〜 4月2日（日）",
@@ -256,7 +256,7 @@
         "4月2日（日）クロージングパーティ（人形と語り「しろまるさんのおとぎよみ」上演と交流会）"
       ],
       art: "",
-      artists: "", visitors: "", comment: "",
+      artists: "", comment: "",
       front: true, back: false },
     { no: 6, year: 2016,
       period: "2016年3月1日（火）〜 3月31日（木）",
@@ -267,13 +267,13 @@
         "3月27日（日）クロージングパーティ（「しろまるさんのおとぎよみ」上演）"
       ],
       art: "",
-      artists: "", visitors: "", comment: "",
+      artists: "", comment: "",
       front: true, back: false },
   ];
   // 記録のない回も、第16回（2026年）〜 第1回（2011年）まですべて並べる
   for (let no = 16; no >= 1; no--) {
     if (!editions.some(e => e.no === no)) {
-      editions.push({ no, year: 2010 + no, period: "", venue: "", events: [], art: "", artists: "", visitors: "", comment: "", front: false, back: false });
+      editions.push({ no, year: 2010 + no, period: "", venue: "", events: [], art: "", artists: "", comment: "", front: false, back: false });
     }
   }
   editions.sort((a, b) => b.no - a.no);
@@ -314,7 +314,6 @@
             ${list("主な催し", e.events, e)}
             ${row("絵・デザイン", e.art)}
             ${row("参加作家", e.artists)}
-            ${row("来場者", e.visitors)}
           </dl>
           ${e.comment ? `<p class="comment">${esc(e.comment)}</p>` : ""}
         </div>
