@@ -88,8 +88,13 @@
   .facts li + li { margin-top: .2em; }
   .unknown { color: #a9a6a0; font-size: 14px; }
   .comment { margin: 20px 0 0; font-size: 15px; }
-  .message { margin: 28px 0 0; padding: 20px 24px; background: #fff; border-left: 3px solid var(--accent); }
-  .message h3 { margin: 0 0 12px; font-size: 13px; font-weight: normal; color: var(--sub); letter-spacing: .1em; }
+  .message { margin: 28px 0 0; background: #fff; border-left: 3px solid var(--accent); }
+  .message summary { padding: 14px 24px; cursor: pointer; font-size: 14px; color: var(--ink); letter-spacing: .1em; list-style: none; }
+  .message summary::-webkit-details-marker { display: none; }
+  .message summary::after { content: "＋"; float: right; color: var(--sub); }
+  .message[open] summary::after { content: "−"; }
+  .message summary:hover { color: var(--accent); }
+  .message .body { padding: 0 24px 20px; }
   .message p { margin: 0; font-size: 15px; line-height: 2; white-space: pre-line; }
   .message .by { margin-top: 10px; text-align: right; color: var(--sub); font-size: 14px; }
   .event-link { color: #1a5fb4; text-underline-offset: 3px; }
@@ -455,7 +460,7 @@
             ${row("出演", e.performers)}
           </dl>
           ${e.comment ? `<p class="comment">${esc(e.comment)}</p>` : ""}
-          ${e.message ? `<div class="message"><h3>チラシ裏のメッセージ</h3><p>${esc(e.message.text)}</p>${e.message.by ? `<p class="by">${esc(e.message.by)}</p>` : ""}</div>` : ""}
+          ${e.message ? `<details class="message"><summary>メッセージ</summary><div class="body"><p>${esc(e.message.text)}</p>${e.message.by ? `<p class="by">${esc(e.message.by)}</p>` : ""}</div></details>` : ""}
         </div>
       </div>
     </article>`).join("");
