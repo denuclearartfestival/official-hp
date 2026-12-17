@@ -97,12 +97,6 @@
   .message .body { padding: 0 24px 20px; }
   .message p { margin: 0; font-size: 15px; line-height: 2; white-space: pre-line; }
   .message .by { margin-top: 10px; text-align: right; color: var(--sub); font-size: 14px; }
-  .photos { margin: 28px 0 0; }
-  .photos h3 { margin: 0 0 10px; font-size: 13px; font-weight: normal; color: var(--sub); letter-spacing: .1em; }
-  .photos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .photos button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-  .photos img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #222; }
-  .photos button:hover img { opacity: .85; }
   .event-link { color: #1a5fb4; text-underline-offset: 3px; }
   .event-link:hover { color: var(--accent); }
 
@@ -130,6 +124,14 @@
     position: absolute; top: 10px; right: 12px; width: 44px; height: 44px;
     border: 0; background: none; color: #fff; font-size: 30px; line-height: 1; cursor: pointer;
   }
+
+  .viewer-nav {
+    position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 64px;
+    border: 0; background: rgba(0,0,0,.35); color: #fff; font-size: 36px; line-height: 1; cursor: pointer;
+  }
+  .viewer-nav.prev { left: 8px; }
+  .viewer-nav.next { right: 8px; }
+  .viewer-nav[hidden] { display: none; }
 
   footer { border-top: 1px solid var(--line); padding: 32px 24px; text-align: center; font-size: 12px; color: var(--sub); }
 </style>
@@ -172,6 +174,8 @@
   <div class="viewer-body">
     <img alt="">
     <p class="viewer-cap"></p>
+    <button class="viewer-nav prev" aria-label="前の写真">‹</button>
+    <button class="viewer-nav next" aria-label="次の写真">›</button>
     <button class="viewer-close" aria-label="閉じる">×</button>
   </div>
 </dialog>
@@ -333,18 +337,12 @@
       period: "2018年3月9日（金）〜 4月1日（日）",
       venue: "ドラマシアターどもⅣ",
       events: [
-        "3月21日（水・祝）つくるみ劇場（音楽ライブ等のパフォーマンス。つくるみマルシェも）",
+        { date: "3月21日（水・祝）", title: "つくるみ劇場", note: "（音楽ライブ等のパフォーマンス。つくるみマルシェも）",
+          photos: ["2018-photo-1.jpg", "2018-photo-2.jpg", "2018-photo-3.jpg", "2018-photo-4.jpg", "2018-photo-5.jpg"] },
         "4月1日（日）クロージングパーティ（人形と影絵のアートシアター上演と夕食交流会）"
       ],
       art: "KANAME（「海をのぼるリュウ」）",
       artists: "", comment: "",
-      photos: [
-        { src: "2018-photo-1.jpg", cap: "つくるみ劇場" },
-        { src: "2018-photo-2.jpg", cap: "つくるみ劇場" },
-        { src: "2018-photo-3.jpg", cap: "つくるみ劇場" },
-        { src: "2018-photo-4.jpg", cap: "つくるみ劇場" },
-        { src: "2018-photo-5.jpg", cap: "つくるみ劇場" }
-      ],
       front: true, back: false },
     { no: 7, year: 2017,
       period: "2017年3月5日（日）〜 4月2日（日）",
@@ -437,12 +435,14 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const val = v => (Array.isArray(v) ? v.length : v) ? null : '<span class="unknown">未確認</span>';
   const row = (label, v) => `<dt>${label}</dt><dd>${val(v) ?? esc(v)}</dd>`;
-  // 催しは文字だけ、または { date, title, note, img }。img があれば題名が青いリンクになり、押すとそのチラシを拡大表示する
+  // 催しは文字だけ、または { date, title, note, img, photos }。
+  // img（チラシ）か photos（写真の配列）があれば題名が青いリンクになり、押すと拡大表示する。写真が複数なら左右で送れる
   const eventItem = (e, ed) => {
     if (typeof e === "string") return esc(e);
     const cap = `第${ed.no}回（${ed.year}年）${e.date}${e.title}`;
-    const title = e.img
-      ? `<a class="event-link" href="img/archive/${e.img}" data-src="img/archive/${e.img}" data-cap="${esc(cap)}">${esc(e.title)}</a>`
+    const files = e.photos || (e.img ? [e.img] : []);
+    const title = files.length
+      ? `<a class="event-link" href="img/archive/${files[0]}" data-src="img/archive/${files[0]}" data-set="${files.map(f => "img/archive/" + f).join(",")}" data-cap="${esc(cap)}">${esc(e.title)}</a>`
       : esc(e.title);
     return `${esc(e.date)}${title}${esc(e.note || "")}`;
   };
@@ -472,7 +472,6 @@
             ${row("出演", e.performers)}
           </dl>
           ${e.comment ? `<p class="comment">${esc(e.comment)}</p>` : ""}
-          ${e.photos && e.photos.length ? `<div class="photos"><h3>写真</h3><ul>${e.photos.map((ph, i) => { const cap = `第${e.no}回（${e.year}年）${ph.cap}`; return `<li><button type="button" data-src="img/archive/${ph.src}" data-cap="${esc(cap)}"><img src="img/archive/${ph.src}" alt="${esc(cap)} 写真${i + 1}" loading="lazy"></button></li>`; }).join("")}</ul></div>` : ""}
           ${e.message ? `<details class="message"><summary>メッセージ</summary><div class="body"><p>${esc(e.message.text)}</p>${e.message.by ? `<p class="by">${esc(e.message.by)}</p>` : ""}</div></details>` : ""}
         </div>
       </div>
@@ -482,12 +481,30 @@
   const viewer = document.getElementById("viewer");
   const vImg = viewer.querySelector("img");
   const vCap = viewer.querySelector(".viewer-cap");
+  const vPrev = viewer.querySelector(".viewer-nav.prev");
+  const vNext = viewer.querySelector(".viewer-nav.next");
+  let set = [], idx = 0, baseCap = "";
+  const show = () => {
+    vImg.src = set[idx];
+    const cap = set.length > 1 ? `${baseCap}（${idx + 1}／${set.length}）` : baseCap;
+    vImg.alt = cap; vCap.textContent = cap;
+    vPrev.hidden = vNext.hidden = set.length < 2;
+  };
+  const move = d => { if (set.length > 1) { idx = (idx + d + set.length) % set.length; show(); } };
   document.getElementById("editions").addEventListener("click", ev => {
     const b = ev.target.closest("[data-src]");
     if (!b) return;
     ev.preventDefault();
-    vImg.src = b.dataset.src; vImg.alt = b.dataset.cap; vCap.textContent = b.dataset.cap;
+    set = b.dataset.set ? b.dataset.set.split(",") : [b.dataset.src];
+    idx = 0; baseCap = b.dataset.cap;
+    show();
     viewer.showModal();
+  });
+  vPrev.addEventListener("click", ev => { ev.stopPropagation(); move(-1); });
+  vNext.addEventListener("click", ev => { ev.stopPropagation(); move(1); });
+  viewer.addEventListener("keydown", ev => {
+    if (ev.key === "ArrowLeft") move(-1);
+    if (ev.key === "ArrowRight") move(1);
   });
   viewer.addEventListener("click", ev => { if (ev.target !== vImg) viewer.close(); });
 </script>
