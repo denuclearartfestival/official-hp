@@ -88,6 +88,8 @@
   .facts li + li { margin-top: .2em; }
   .unknown { color: #a9a6a0; font-size: 14px; }
   .comment { margin: 20px 0 0; font-size: 15px; }
+  .event-link { color: #1a5fb4; text-underline-offset: 3px; }
+  .event-link:hover { color: var(--accent); }
 
   @media (max-width: 720px) {
     .edition .inner { grid-template-columns: 1fr; gap: 28px; }
@@ -165,6 +167,9 @@
     空欄（"" や []）は「未確認」と表示されます。
     チラシ画像は img/archive/ に「年-front.jpg」「年-back.jpg」の名前で置き、
     front / back に true を入れると表示されます。
+    催しごとのチラシは img/archive/ に置き、events に
+    { date: "3月23日（日）", title: "つくるみ劇場", img: "2025-event-0323.jpg" } の形で書くと、
+    題名が青いリンクになります。
   */
   const editions = [
     { no: 16, year: 2026,
@@ -183,8 +188,8 @@
       venue: "ドラマシアターどもⅣ",
       events: [
         "3月8日（土）オープニング交流会",
-        "3月16日（日）お話会〜聞こう・話そう「核ごみのいま」と「私たちにできること」",
-        "3月23日（日）つくるみ劇場"
+        { date: "3月16日（日）", title: "お話会〜聞こう・話そう「核のごみのいま」と「私たちにできること」", note: "（ゲスト：宮崎汐里さん）", img: "2025-event-0316.jpg" },
+        { date: "3月23日（日）", title: "つくるみ劇場", img: "2025-event-0323.jpg" }
       ],
       art: "",
       artists: "", visitors: "", comment: "",
@@ -276,7 +281,16 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const val = v => (Array.isArray(v) ? v.length : v) ? null : '<span class="unknown">未確認</span>';
   const row = (label, v) => `<dt>${label}</dt><dd>${val(v) ?? esc(v)}</dd>`;
-  const list = (label, arr) => `<dt>${label}</dt><dd>${val(arr) ?? `<ul>${arr.map(e => `<li>${esc(e)}</li>`).join("")}</ul>`}</dd>`;
+  // 催しは文字だけ、または { date, title, note, img }。img があれば題名が青いリンクになり、押すとそのチラシを拡大表示する
+  const eventItem = (e, ed) => {
+    if (typeof e === "string") return esc(e);
+    const cap = `第${ed.no}回（${ed.year}年）${e.date}${e.title}`;
+    const title = e.img
+      ? `<a class="event-link" href="img/archive/${e.img}" data-src="img/archive/${e.img}" data-cap="${esc(cap)}">${esc(e.title)}</a>`
+      : esc(e.title);
+    return `${esc(e.date)}${title}${esc(e.note || "")}`;
+  };
+  const list = (label, arr, ed) => `<dt>${label}</dt><dd>${val(arr) ?? `<ul>${arr.map(e => `<li>${eventItem(e, ed)}</li>`).join("")}</ul>`}</dd>`;
   const flyer = (e, side, label) => {
     const src = `img/archive/${e.year}-${side}.jpg`;
     const alt = `第${e.no}回（${e.year}年）チラシ ${label}`;
@@ -297,7 +311,7 @@
           <dl class="facts">
             ${row("会期", e.period)}
             ${row("会場", e.venue)}
-            ${list("主な催し", e.events)}
+            ${list("主な催し", e.events, e)}
             ${row("絵・デザイン", e.art)}
             ${row("参加作家", e.artists)}
             ${row("来場者", e.visitors)}
@@ -312,8 +326,9 @@
   const vImg = viewer.querySelector("img");
   const vCap = viewer.querySelector(".viewer-cap");
   document.getElementById("editions").addEventListener("click", ev => {
-    const b = ev.target.closest("button[data-src]");
+    const b = ev.target.closest("[data-src]");
     if (!b) return;
+    ev.preventDefault();
     vImg.src = b.dataset.src; vImg.alt = b.dataset.cap; vCap.textContent = b.dataset.cap;
     viewer.showModal();
   });
