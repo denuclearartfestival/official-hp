@@ -47,7 +47,7 @@
     list-style: none; padding: 0; margin: 40px 0 0;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 16px 12px;
   }
-  .years a { display: block; text-align: center; text-decoration: none; font-family: var(--serif); font-size: 15px; line-height: 1.4; }
+  .years a { display: block; text-align: center; text-decoration: none; font-family: var(--serif); font-size: 15px; line-height: 1.4; white-space: nowrap; }
   .years .thumb {
     display: block; aspect-ratio: 210 / 297; margin-bottom: 6px; border: 1px solid var(--line); background: #fff; overflow: hidden;
   }
@@ -56,11 +56,13 @@
     border-style: dashed; border-color: #c8c6c0; background: var(--bg);
     display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: 11px; color: var(--sub);
   }
-  .years a small { display: block; font-family: var(--sans); font-size: 11px; color: var(--sub); }
+  .years a small { display: inline; margin-left: .35em; font-family: var(--sans); font-size: 11px; color: var(--sub); }
   .years a:hover .thumb { border-color: var(--ink); }
   .years a:hover { color: var(--accent); }
   @media (max-width: 720px) {
     .years { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 14px 10px; }
+    .years a { font-size: 12px; }
+    .years a small { font-size: 10px; margin-left: .25em; }
   }
 
   /* 各回 */
@@ -176,7 +178,7 @@
   <div class="inner">
     <span class="caption">ARCHIVE</span>
     <h1>これまでの芸術祭</h1>
-    <p class="lead">えべつ脱原発芸術祭は、2011年の東日本大震災での福島第一原発事故をきっかけに始まり、毎年開催してきました。<br>近年は毎回40〜60名の表現者が作品を出品し、歌や芝居のステージも開かれています。<br>第1回からの記録をまとめています。</p>
+    <p class="lead">えべつ脱原発芸術祭は、2011年の東日本大震災での福島第一原発事故をきっかけに始まり、毎年開催してきました。<br>近年は毎回40〜60名の表現者が作品を出品し、歌や芝居のステージも開かれています。</p>
     <ul class="years" id="years"></ul>
   </div>
 
