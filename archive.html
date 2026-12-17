@@ -42,14 +42,26 @@
   .lead { font-size: 17px; }
   .note { color: var(--sub); font-size: 14px; }
 
-  /* 年の目次 */
-  .years { list-style: none; padding: 0; margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .years a {
-    display: block; min-width: 4.6em; text-align: center; text-decoration: none;
-    border: 1px solid var(--line); padding: 4px 10px; font-family: var(--serif); font-size: 15px; line-height: 1.5;
+  /* 年の目次：表のチラシを小さく並べる */
+  .years {
+    list-style: none; padding: 0; margin: 40px 0 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 16px 12px;
+  }
+  .years a { display: block; text-align: center; text-decoration: none; font-family: var(--serif); font-size: 15px; line-height: 1.4; }
+  .years .thumb {
+    display: block; aspect-ratio: 210 / 297; margin-bottom: 6px; border: 1px solid var(--line); background: #fff; overflow: hidden;
+  }
+  .years .thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .years .thumb.none {
+    border-style: dashed; border-color: #c8c6c0; background: var(--bg);
+    display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: 11px; color: var(--sub);
   }
   .years a small { display: block; font-family: var(--sans); font-size: 11px; color: var(--sub); }
-  .years a:hover { border-color: var(--ink); }
+  .years a:hover .thumb { border-color: var(--ink); }
+  .years a:hover { color: var(--accent); }
+  @media (max-width: 720px) {
+    .years { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 14px 10px; }
+  }
 
   /* 各回 */
   .editions { border-top: 1px solid var(--line); }
@@ -481,7 +493,9 @@
   };
 
   document.getElementById("years").innerHTML = editions.map(e =>
-    `<li><a href="#y${e.year}">${e.year}<small>第${e.no}回</small></a></li>`).join("");
+    `<li><a href="#y${e.year}">${e.front
+      ? `<span class="thumb"><img src="img/archive/${e.year}-front.jpg" alt="第${e.no}回（${e.year}年）チラシ 表" loading="lazy" width="848" height="1200"></span>`
+      : `<span class="thumb none">チラシ募集中</span>`}${e.year}<small>第${e.no}回</small></a></li>`).join("");
 
   document.getElementById("editions").innerHTML = editions.map(e => `
     <article class="edition" id="y${e.year}">
