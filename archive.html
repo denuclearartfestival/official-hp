@@ -97,6 +97,12 @@
   .message .body { padding: 0 24px 20px; }
   .message p { margin: 0; font-size: 15px; line-height: 2; white-space: pre-line; }
   .message .by { margin-top: 10px; text-align: right; color: var(--sub); font-size: 14px; }
+  .photos { margin: 28px 0 0; }
+  .photos h3 { margin: 0 0 10px; font-size: 13px; font-weight: normal; color: var(--sub); letter-spacing: .1em; }
+  .photos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .photos button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .photos img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #222; }
+  .photos button:hover img { opacity: .85; }
   .event-link { color: #1a5fb4; text-underline-offset: 3px; }
   .event-link:hover { color: var(--accent); }
 
@@ -332,6 +338,13 @@
       ],
       art: "KANAME（「海をのぼるリュウ」）",
       artists: "", comment: "",
+      photos: [
+        { src: "2018-photo-1.jpg", cap: "つくるみ劇場" },
+        { src: "2018-photo-2.jpg", cap: "つくるみ劇場" },
+        { src: "2018-photo-3.jpg", cap: "つくるみ劇場" },
+        { src: "2018-photo-4.jpg", cap: "つくるみ劇場" },
+        { src: "2018-photo-5.jpg", cap: "つくるみ劇場" }
+      ],
       front: true, back: false },
     { no: 7, year: 2017,
       period: "2017年3月5日（日）〜 4月2日（日）",
@@ -459,6 +472,7 @@
             ${row("出演", e.performers)}
           </dl>
           ${e.comment ? `<p class="comment">${esc(e.comment)}</p>` : ""}
+          ${e.photos && e.photos.length ? `<div class="photos"><h3>写真</h3><ul>${e.photos.map((ph, i) => { const cap = `第${e.no}回（${e.year}年）${ph.cap}`; return `<li><button type="button" data-src="img/archive/${ph.src}" data-cap="${esc(cap)}"><img src="img/archive/${ph.src}" alt="${esc(cap)} 写真${i + 1}" loading="lazy"></button></li>`; }).join("")}</ul></div>` : ""}
           ${e.message ? `<details class="message"><summary>メッセージ</summary><div class="body"><p>${esc(e.message.text)}</p>${e.message.by ? `<p class="by">${esc(e.message.by)}</p>` : ""}</div></details>` : ""}
         </div>
       </div>
